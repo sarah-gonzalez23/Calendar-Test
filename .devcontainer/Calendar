@@ -1,0 +1,54 @@
+import calendar
+import datetime
+
+# calendar_cli.py
+
+def show_month(year: int, month: int) -> None:
+    cal = calendar.TextCalendar(firstweekday=6)  # 6 = Sunday start (use 0 for Monday)
+    title = f"{calendar.month_name[month]} {year}"
+    print("\n" + "=" * len(title))
+    print(title)
+    print("=" * len(title))
+    print(cal.formatmonth(year, month))
+
+def main():
+    today = datetime.date.today()
+    year, month = today.year, today.month
+    print("Beginner Calendar (CLI)")
+    print("Commands: [n]ext, [p]revious, [t]oday, [q]uit, or enter a date like 2026-02")
+    while True:
+        show_month(year, month)
+        cmd = input("Command: ").strip().lower()
+
+        if cmd == "q":
+            print("Goodbye!")
+            break
+        elif cmd == "n":
+            if month == 12:
+                month = 1
+                year += 1
+            else:
+                month += 1
+        elif cmd == "p":
+            if month == 1:
+                month = 12
+                year -= 1
+            else:
+                month -= 1
+        elif cmd == "t":
+            today = datetime.date.today()
+            year, month = today.year, today.month
+        else:
+            # Try parsing YYYY-MM
+            try:
+                y, m = cmd.split("-")
+                y, m = int(y), int(m)
+                if 1 <= m <= 12:
+                    year, month = y, m
+                else:
+                    print("Month must be 1–12.")
+            except Exception:
+                print("Use commands n/p/t/q or a date like 2025-12.")
+
+if __name__ == "__main__":
+    main()
